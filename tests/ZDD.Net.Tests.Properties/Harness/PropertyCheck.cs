@@ -154,8 +154,8 @@ namespace ZDD.Net.Tests.Properties.Harness
         }
 
         /// <summary>
-        /// 種を読む。CsCheck の <c>PCG.Parse</c> は形の合わない文字列に対して
-        /// 素の <see cref="IndexOutOfRangeException"/> を投げるので、ここで言い直す。
+        /// 種を読む。CsCheck の <c>PCG.Parse</c> が不正な種に対して投げる例外を
+        /// <see cref="ArgumentException"/> に統一する。
         /// </summary>
         public static PCG ParseSeed(string seed)
         {
@@ -166,7 +166,7 @@ namespace ZDD.Net.Tests.Properties.Harness
                 return PCG.Parse(seed);
             }
             catch (Exception malformed) when (
-                malformed is IndexOutOfRangeException or ArgumentException or FormatException)
+                malformed is CsCheckException or IndexOutOfRangeException or ArgumentException or FormatException)
             {
                 throw new ArgumentException(
                     $"'{seed}' is not a CsCheck seed. A seed looks like \"7o-_oPeNCbE1\" (12 characters); " +
